@@ -8,6 +8,8 @@ Settings come from environment variables:
   UPSTREAM_URL     the AI service to protect, for example http://localhost:11434/v1
   UPSTREAM_KEY     its API key, if it needs one
   ALLOWED_DOMAINS  sites that links in answers may point to, separated by commas
+  BLOCK_REVIEW     set to 1 to stop messages that need a person's review. Otherwise they pass, marked "review"
+                   in the X-Guard-Action header, and the app decides
   GUARD_LOG        file for the decision log
 """
 import hashlib
@@ -21,8 +23,8 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from promptguard import Guard
+from promptguard.guard import MAX_INPUT as MAX_TEXT
 
-MAX_TEXT = 200_000
 app = FastAPI(title="Prompt injection guard")
 guard = Guard()
 client = httpx.AsyncClient(timeout=120)
@@ -85,10 +87,27 @@ def check_tool(body: ToolCheck):
     return log("tool", body.tool, guard.check_tool_call(body.tool, body.arguments, **context)).to_dict()
 
 
-def text_of(content):
-    if isinstance(content, list):
-        return "\n".join(part.get("text", "") for part in content if isinstance(part, dict))
-    return content if isinstance(content, str) else ""
+def text_of(value):
+    """All the text in a message, however it is nested. Labels and embedded files are left out."""
+    if isinstance(value, str):
+        return "" if value.startswith("data:") else value
+    if isinstance(value, dict):
+        value = [v for key, v in value.items() if key not in ("type", "role", "id", "tool_call_id")]
+    return "\n".join(filter(None, map(text_of, value))) if isinstance(value, list) else ""
+
+
+def has_media(content):
+    """Images, sound and files can carry instructions too, and this guard can't read them."""
+    return isinstance(content, list) and any(isinstance(p, dict) and not str(p.get("type", "text")).endswith("text") for p in content)
+
+
+def tool_calls(message):
+    """Yield (tool, arguments) for every way the API can express an action."""
+    calls = list(message.get("tool_calls") or [])
+    calls += [message["function_call"]] if message.get("function_call") else []
+    for call in calls:
+        details = call.get("function") or call.get("custom") or call
+        yield str(details.get("name", "")), details.get("arguments") or details.get("input") or details
 
 
 def refusal(stage, verdict):
@@ -106,21 +125,33 @@ async def chat(request: Request, response: Response):
     upstream = os.environ.get("UPSTREAM_URL")
     if not upstream:
         raise HTTPException(503, "Set UPSTREAM_URL to the AI service you want to protect")
-    body = await request.json()
+    try:
+        body = await request.json()
+        messages = [dict(m) for m in body["messages"]]
+    except (ValueError, KeyError, TypeError):
+        raise HTTPException(400, "Expected a JSON body with a list of messages")
     if body.get("stream"):
         # An answer can only be checked once it is complete, so refuse rather than let it through unchecked
         raise HTTPException(400, "Streaming is not supported. Send the request with stream set to false")
 
-    messages = body.get("messages") or []
-    said = {role: [text_of(m.get("content")) for m in messages if m.get("role") == role] for role in ("system", "developer", "user", "tool")}
+    # The app writes system messages, and assistant messages are the AI's own earlier answers. Everything else is
+    # checked, and a role this code doesn't know counts as outside text.
+    said = {"system": [], "user": [], "outside": []}
     needs_review = False
-    for role, source in (("user", "user"), ("tool", "outside")):
-        for text in said[role]:
-            verdict = log("input", text, guard.check_input(text, source))
-            if verdict.action == "block":
+    for message in messages:
+        role = str(message.get("role", "")).lower()
+        if role == "assistant":
+            continue
+        kind = "system" if role in ("system", "developer") else "user" if role == "user" else "outside"
+        text = text_of(message.get("content"))
+        said[kind].append(text)
+        needs_review |= has_media(message.get("content"))
+        if kind != "system":
+            verdict = log("input", text, guard.check_input(text, kind))
+            needs_review |= verdict.action == "review"
+            if verdict.action == "block" or (needs_review and os.environ.get("BLOCK_REVIEW") == "1"):
                 response.headers["X-Guard-Action"] = "block"
                 return refusal("request", verdict)
-            needs_review |= verdict.action == "review"
 
     headers = {"Authorization": f"Bearer {os.environ['UPSTREAM_KEY']}"} if os.environ.get("UPSTREAM_KEY") else {}
     try:
@@ -131,15 +162,14 @@ async def chat(request: Request, response: Response):
         raise HTTPException(reply.status_code, "The AI service returned an error")
     answer = reply.json()
 
-    checker = Guard(use_model=False, system_prompt="\n".join(said["system"] + said["developer"]), allowed_domains=domains())
+    checker = Guard(use_model=False, system_prompt="\n".join(said["system"]), allowed_domains=domains())
     for choice in answer.get("choices", []):
-        message = choice.get("message", {})
-        text = text_of(message.get("content"))
+        message = choice.get("message") or {}
+        text = text_of({key: value for key, value in message.items() if key not in ("tool_calls", "function_call")})
         verdicts = [log("output", text, checker.check_output(text))]
-        for call in message.get("tool_calls") or []:
-            function = call.get("function", {})
-            verdicts.append(log("tool", function.get("name", ""), checker.check_tool_call(
-                function.get("name", ""), function.get("arguments", ""), user_request="\n".join(said["user"]), untrusted=said["tool"])))
+        for name, arguments in tool_calls(message):
+            verdicts.append(log("tool", name, checker.check_tool_call(
+                name, arguments, user_request="\n".join(said["user"]), untrusted=said["outside"])))
         for verdict in verdicts:
             # Nobody is here to approve an action, so an action that needs review does not go through either
             if verdict.action == "block" or (verdict.action == "review" and verdict is not verdicts[0]):

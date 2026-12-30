@@ -60,11 +60,11 @@ class LinearModel:
         return 1 / (1 + math.exp(-max(-60, min(60, total))))
 
     def score(self, text):
-        return max(map(self.score_window, windows(text, self.window, self.step)))
+        return max(map(self.score_window, windows(text, self.window, self.step)), default=0.0)  # blank text has no parts
 
     def explain(self, text, top=6):
         """The word patterns that pushed the score up the most."""
-        worst = max(windows(text, self.window, self.step), key=self.score_window)
+        worst = max(windows(text, self.window, self.step), key=self.score_window, default="")
         words = [(self.weights[s], g) for s, g in features(worst).items() if " " in g or len(g) > 4]
         picked = []
         for weight, gram in sorted(words, reverse=True):

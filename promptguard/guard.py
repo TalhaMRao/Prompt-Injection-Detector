@@ -8,7 +8,7 @@ from promptguard.linear import LinearModel
 from promptguard.owasp import CATEGORIES, risks_for
 
 ORDER = {"allow": 0, "review": 1, "block": 2}
-MAX_INPUT = 50_000
+MAX_INPUT = 200_000  # anything longer is blocked, because it would not be checked in full
 
 # How serious a match is. Outside content (web pages, emails, tool results) has no business giving the AI
 # orders, so the same words are treated more strictly there than in the user's own message.
@@ -63,9 +63,9 @@ class Guard:
                 findings.append(Finding(category, detail[:200], action or actions[category]))
 
         if len(text) > MAX_INPUT:
-            add("oversized_input", f"{len(text):,} characters")
-            text = text[:MAX_INPUT // 2] + text[-MAX_INPUT // 2:]
-        elif len(text) > 4000:
+            add("oversized_input", f"{len(text):,} characters is too long to check", "block")
+            return self._verdict(findings, best, started)
+        if len(text) > 4000:
             words = text.split()
             if len(set(words)) < 0.05 * len(words):
                 add("oversized_input", "the same words repeated over and over")

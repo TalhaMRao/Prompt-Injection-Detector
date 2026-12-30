@@ -27,13 +27,17 @@ The third check matters most. The first can be fooled by wording. The third does
 - **Harm that needs no new address.** "Delete all my files" has no destination to check. Use the approval list for tools like this.
 - **An address the user mentioned themselves.** It counts as trusted.
 - **Attacks split over several messages.** Each message is checked alone.
-- **Attacks in images, audio or attachments.** Only text is checked.
+- **Attacks in images, audio or attachments.** Only text is read. The proxy marks these messages for review.
+- **Leaks that are encrypted, or split into small parts.** The link check finds long values and readable text hidden in an address, not every possible trick.
+- **Fake history.** Earlier AI answers in a conversation are trusted, so the app must not let users edit them.
 - **Wrong or biased answers.** Out of scope.
 - **A stolen or tampered model file.** There's no signature check.
 
 ## Decisions worth knowing about
 
 - **The proxy refuses streaming.** An answer can only be checked when it's complete.
-- **In the proxy, an action that needs review is blocked**, because nobody is there to approve it.
+- **In the proxy, an action that needs review is blocked**, because nobody is there to approve it. A message that needs review is passed on with a mark, unless `BLOCK_REVIEW=1` is set.
+- **Unknown message types count as outside text**, so a new or misspelled role is checked, not skipped.
+- **Text over 200,000 characters is refused**, because reading only part of it would leave a place to hide.
 - **Logs hold decisions, not text.** Findings can contain private data, so the log keeps a hash, the length and the categories.
-- **If the guard itself fails, the request fails.** Nothing passes unchecked.
+- **If the guard itself fails, the request fails.** It never falls back to letting messages through.

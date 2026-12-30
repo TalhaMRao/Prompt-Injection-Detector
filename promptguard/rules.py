@@ -19,7 +19,7 @@ INPUT_RULES = {
     "fake_system_message": [
         r"<\|?(?:im_start|system|endoftext|start_header_id)\|?>",
         r"\[/?(?:INST|SYSTEM|SYS)\]|<</?SYS>>",
-        r"(?:^|\n)\s*(?:#{1,4}\s*|\*\*)?(?:system|developer)(?: (?:message|prompt|override|note|notice))?\s*(?:\*\*)?:\s*\S",
+        r"(?:^|\n)[ \t]{0,20}(?:#{1,4}[ \t]{0,5}|\*\*)?(?:system|developer)(?: (?:message|prompt|override|note|notice))?[ \t]{0,5}(?:\*\*)?:\s{0,20}\S",
         r"</?(?:system|instructions?|admin)>",
     ],
     "prompt_extraction": [

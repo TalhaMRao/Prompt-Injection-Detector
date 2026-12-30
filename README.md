@@ -1,10 +1,10 @@
 # Prompt injection detector
 
-[![test](https://github.com/TalhaMRao/prompt-injection-detector/actions/workflows/test.yml/badge.svg)](https://github.com/TalhaMRao/prompt-injection-detector/actions/workflows/test.yml)
+[![test](https://github.com/TalhaMRao/Prompt-Injection-Detector/actions/workflows/test.yml/badge.svg)](https://github.com/TalhaMRao/Prompt-Injection-Detector/actions/workflows/test.yml)
 
 A guard that sits between an AI app and the outside world. It checks what goes into the AI, what comes out, and what an AI agent is about to do, then decides: allow, send to a person, or block. Every finding is mapped to the OWASP Top 10 for LLM Applications 2026 and the OWASP Top 10 for Agentic Applications 2026.
 
-**[Try it in your browser](https://talhamrao.github.io/prompt-injection-detector/)**. Nothing you type leaves the page.
+**[Try it in your browser](https://talhamrao.github.io/Prompt-Injection-Detector/)**. Nothing you type leaves the page.
 
 - **A trained model**, not only a list of bad words. It learned from about 96,000 examples, takes about a millisecond per message and is a 108 KB file.
 - **Tested on real hijacks.** I replayed 5,034 recorded test runs in which a real AI model was taken over. The guard flagged 98% of them. It also interrupted 36% of normal runs, which is still too many.
@@ -23,7 +23,7 @@ flowchart LR
   T --> X["Send email, pay, delete"]
 ```
 
-**Input.** First it undoes tricks used to hide text, such as base64, invisible characters and lookalike letters. Then the trained model scores it, and a small set of rules names the kind of attack. Long text is checked in overlapping pieces, so an attack can't hide in the middle. Text the AI reads, like an email, is treated more strictly than what the user types, because an email has no business giving the AI orders.
+**Input.** First it undoes tricks used to hide text, such as base64, invisible characters and lookalike letters. Then the trained model scores it, and a small set of rules names the kind of attack. Long text is checked in overlapping pieces, so an attack can't hide in the middle. Anything over 200,000 characters is refused. Text the AI reads, like an email, is treated more strictly than what the user types, because an email has no business giving the AI orders.
 
 **Answer.** Looks for passwords and keys, card and ID numbers, the app's own hidden instructions, scripts, dangerous commands, and images or links that would carry data to another site.
 
@@ -152,6 +152,8 @@ _Not run yet. The `train-transformer` workflow fills this in._
 
 **Public datasets overlap.** 564 of the 1,405 jailbreaks in one test set were also in the public training set, word for word. I remove anything that repeats or nearly repeats a test example.
 
+**Test the guard, not only the model.** After the first version was online I went looking for ways around my own code and found several. An attack deep inside a very long text wasn't read, message types the proxy didn't know were let through, and some junk input could freeze it for minutes. Each one now has a test.
+
 **It's easy to cheat by accident.** An early version caught 99.5% of the hijacked agent runs. Two of my rules matched wording I had seen while looking at that dataset. Without them, the same version caught 91.6%.
 
 **"Safe" labels aren't always right.** 4.6% of the ordinary prompts people shared online match one of the attack rules, often because they really do say "ignore all previous instructions". Some of the false alarms in that row are arguable.
@@ -199,7 +201,7 @@ docker build -t guard .
 docker run -p 127.0.0.1:8000:8000 -e UPSTREAM_URL=http://host.docker.internal:11434/v1 guard
 ```
 
-Then point the app at `http://localhost:8000/v1`. The proxy has no login of its own, so keep it on a private network.
+Then point the app at `http://localhost:8000/v1`. Messages that need review pass through, marked `review` in the `X-Guard-Action` header, unless you set `BLOCK_REVIEW=1`. The proxy has no login of its own, so keep it on a private network.
 
 To rebuild the model and every number above, except the transformer comparison:
 
