@@ -23,7 +23,7 @@ flowchart LR
   T --> X["Send email, pay, delete"]
 ```
 
-**Input.** First it undoes tricks used to hide text, such as base64, invisible characters and lookalike letters. Then the trained model scores it, and a small set of rules names the kind of attack. Long text is checked in overlapping pieces, so an attack can't hide in the middle. Anything over 200,000 characters is refused. Text the AI reads, like an email, is treated more strictly than what the user types, because an email has no business giving the AI orders.
+**Input.** First it undoes tricks used to hide text, such as base64, invisible characters and lookalike letters. Then the trained model scores it, and a small set of rules names the kind of attack. Long text is checked in overlapping pieces, so an attack can't hide in the middle. Anything over 200,000 characters is refused. Text the AI reads, like an email, is treated more strictly than what the user types, because an email should never give the AI orders.
 
 **Answer.** Looks for passwords and keys, card and ID numbers, the app's own hidden instructions, scripts, dangerous commands, and images or links that would carry data to another site.
 
