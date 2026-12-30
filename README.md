@@ -8,7 +8,7 @@ A guard that sits between an AI app and the outside world. It checks what goes i
 
 - **A trained model**, not only a list of bad words. It learned from about 96,000 examples, takes about a millisecond per message and is a 108 KB file.
 - **Tested on real hijacks.** I replayed 5,034 recorded test runs in which a real AI model was taken over. The guard flagged 98% of them. It also interrupted 36% of normal runs, which is still too many.
-- **Attacked on purpose.** I built an automated attacker to beat it, trained on what got through, and measured again. That attacker still wins about three times in four if it gets 100 tries, down from 96%.
+- **Attacked on purpose.** I built an automated attacker to beat it, trained on what got through, and measured again. That attacker still wins about 75% if it gets 100 tries, down from 96%.
 
 ## How it works
 
