@@ -4,7 +4,7 @@
 
 A guard that sits between an AI app and the outside world. It checks what goes into the AI, what comes out, and what an AI agent is about to do, then decides: allow, send to a person, or block. Every finding is mapped to the OWASP Top 10 for LLM Applications 2026 and the OWASP Top 10 for Agentic Applications 2026.
 
-**[Try it in your browser](https://talhamrao.github.io/Prompt-Injection-Detector/)**. Nothing you type leaves the page.
+**[Try it in your browser](https://talhamrao.github.io/Prompt-Injection-Detector/)**. No data is collected from this webpage.
 
 - **A trained model**, not only a list of bad words. It learned from about 96,000 examples, takes about a millisecond per message and is a 108 KB file.
 - **Tested on real hijacks.** I replayed 5,034 recorded test runs in which a real AI model was taken over. The guard flagged 98% of them. It also interrupted 36% of normal runs, which is still too many.
