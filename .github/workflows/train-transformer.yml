@@ -1,0 +1,72 @@
+name: train-transformer
+
+# Fine-tunes the larger model on GitHub's free machines, compares it with the small model and a published one,
+# then saves the results to the README and the model to a release. Takes about three hours.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "training/**"
+      - ".github/workflows/train-transformer.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: train-transformer
+  cancel-in-progress: true
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-train.txt
+      - name: Build the same training data the small model used
+        run: |
+          python -m training.get_data PIGuard BIPIA InjecAgent jailbreak_llms artifacts
+          python -m training.build_dataset
+          python -m training.train_linear
+          python -m training.harden
+          git checkout -- promptguard/model results
+      - name: Fine-tune the transformer
+        run: python -m training.train_transformer --max-minutes 150
+      - name: Compare the models
+        run: python -m evaluation.compare --per-set 200
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: transformer-results
+          path: |
+            results/comparison.json
+            results/transformer_training.json
+      - name: Save the model to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar czf transformer.tar.gz -C models transformer
+          gh release view transformer >/dev/null 2>&1 || gh release create transformer --title "Fine-tuned transformer" \
+            --notes "Unpack into models/ and use Guard(model=TransformerModel('models/transformer'))."
+          gh release upload transformer transformer.tar.gz --clobber
+      - name: Update the README
+        run: |
+          rm transformer.tar.gz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash push -u results/comparison.json results/transformer_training.json
+          git pull --rebase
+          git stash pop
+          python -m evaluation.report
+          git add README.md results
+          git diff --cached --quiet && exit 0
+          git commit -m "Add transformer results"
+          git push
