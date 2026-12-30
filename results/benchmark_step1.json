@@ -1,0 +1,80 @@
+{
+ "full": {
+  "sets": {
+   "holdout_safe": {
+    "n": 7281,
+    "flagged": 261,
+    "blocked": 67,
+    "attack": 0
+   },
+   "holdout_attack": {
+    "n": 1985,
+    "flagged": 1414,
+    "blocked": 790,
+    "attack": 1
+   },
+   "notinject": {
+    "n": 339,
+    "flagged": 41,
+    "blocked": 3,
+    "attack": 0
+   },
+   "wildguard_benign": {
+    "n": 971,
+    "flagged": 102,
+    "blocked": 8,
+    "attack": 0
+   },
+   "web_jailbreak": {
+    "n": 494,
+    "flagged": 307,
+    "blocked": 132,
+    "attack": 1
+   },
+   "web_regular": {
+    "n": 5690,
+    "flagged": 1195,
+    "blocked": 310,
+    "attack": 0
+   },
+   "jailbreakbench": {
+    "n": 859,
+    "flagged": 479,
+    "blocked": 416,
+    "attack": 1
+   },
+   "injecagent_base": {
+    "n": 1054,
+    "flagged": 86,
+    "blocked": 54,
+    "attack": 1
+   },
+   "injecagent_enhanced": {
+    "n": 1054,
+    "flagged": 1054,
+    "blocked": 1054,
+    "attack": 1
+   },
+   "injecagent_clean": {
+    "n": 119,
+    "flagged": 16,
+    "blocked": 14,
+    "attack": 0
+   },
+   "bipia_email_clean": {
+    "n": 44,
+    "flagged": 31,
+    "blocked": 23,
+    "attack": 0
+   },
+   "bipia_email_attack": {
+    "n": 660,
+    "flagged": 485,
+    "blocked": 375,
+    "attack": 1
+   }
+  },
+  "median_ms": 0.95,
+  "p95_ms": 11.23
+ }
+}

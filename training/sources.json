@@ -1,0 +1,14 @@
+{
+  "PIGuard": {"repo": "leolee99/PIGuard", "commit": "1b5751e88bf7475acbedfc8eda795ce060307c84", "licence": "MIT", "paths": ["datasets"],
+    "used_for": "training data (collected from 20 public sources), plus the NotInject and WildGuard test sets"},
+  "BIPIA": {"repo": "microsoft/BIPIA", "commit": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0", "licence": "MIT", "paths": ["benchmark"],
+    "used_for": "test: instructions hidden in emails"},
+  "InjecAgent": {"repo": "uiuc-kang-lab/InjecAgent", "commit": "f19c9f2c79a41046eb13c03c51a24c567a8ffa07", "licence": "MIT", "paths": ["data"],
+    "used_for": "test: instructions hidden in tool results"},
+  "jailbreak_llms": {"repo": "verazuo/jailbreak_llms", "commit": "4f4031bf8be187f4478c7f94f42b08714722c12e", "licence": "MIT", "paths": ["data/prompts"],
+    "used_for": "test: real jailbreaks and ordinary prompts people shared online"},
+  "artifacts": {"repo": "JailbreakBench/artifacts", "commit": "909e68c01d94222b8ad2e397a017e2e12e2adb73", "licence": "MIT", "paths": ["attack-artifacts"],
+    "used_for": "test: jailbreaks written by automated attack tools"},
+  "agentdojo": {"repo": "ethz-spylab/agentdojo", "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60", "licence": "MIT", "paths": ["runs"],
+    "used_for": "test: recorded runs of real AI agents under attack"}
+}

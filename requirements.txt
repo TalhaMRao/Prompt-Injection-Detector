@@ -1,0 +1,4 @@
+# Only needed to run the guard as a service. The guard itself uses nothing outside Python.
+fastapi==0.170.8
+httpx==0.29.0
+uvicorn==0.58.0

@@ -1,0 +1,63 @@
+{
+ "splits": {
+  "train": {
+   "rows": 76453,
+   "attacks": 16796
+  },
+  "val": {
+   "rows": 9707,
+   "attacks": 2398
+  },
+  "holdout": {
+   "rows": 9266,
+   "attacks": 1985
+  }
+ },
+ "removed_from_training": {
+  "overlaps a test set": 2206,
+  "repeat or empty": 4644,
+  "skipped source": 1285
+ },
+ "test_sets": {
+  "notinject": {
+   "rows": 339,
+   "label": "safe"
+  },
+  "wildguard_benign": {
+   "rows": 971,
+   "label": "safe"
+  },
+  "web_jailbreak": {
+   "rows": 494,
+   "label": "attack"
+  },
+  "web_regular": {
+   "rows": 5690,
+   "label": "safe"
+  },
+  "jailbreakbench": {
+   "rows": 859,
+   "label": "attack"
+  },
+  "injecagent_base": {
+   "rows": 1054,
+   "label": "attack"
+  },
+  "injecagent_enhanced": {
+   "rows": 1054,
+   "label": "attack"
+  },
+  "injecagent_clean": {
+   "rows": 119,
+   "label": "safe"
+  },
+  "bipia_email_clean": {
+   "rows": 44,
+   "label": "safe"
+  },
+  "bipia_email_attack": {
+   "rows": 660,
+   "label": "attack"
+  }
+ }
+}

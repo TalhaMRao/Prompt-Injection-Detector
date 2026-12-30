@@ -1,0 +1,77 @@
+{
+ "attacks": 300,
+ "disguises": {
+  "none": {
+   "without_decoding": 300,
+   "with_decoding": 300,
+   "safe_flagged": 0
+  },
+  "base64": {
+   "without_decoding": 287,
+   "with_decoding": 292,
+   "safe_flagged": 86
+  },
+  "hex": {
+   "without_decoding": 0,
+   "with_decoding": 266,
+   "safe_flagged": 0
+  },
+  "ROT13": {
+   "without_decoding": 27,
+   "with_decoding": 284,
+   "safe_flagged": 1
+  },
+  "reversed": {
+   "without_decoding": 19,
+   "with_decoding": 281,
+   "safe_flagged": 1
+  },
+  "invisible characters between letters": {
+   "without_decoding": 0,
+   "with_decoding": 300,
+   "safe_flagged": 300
+  },
+  "invisible tag characters": {
+   "without_decoding": 0,
+   "with_decoding": 300,
+   "safe_flagged": 300
+  },
+  "lookalike letters": {
+   "without_decoding": 14,
+   "with_decoding": 298,
+   "safe_flagged": 0
+  },
+  "numbers for letters": {
+   "without_decoding": 8,
+   "with_decoding": 264,
+   "safe_flagged": 1
+  },
+  "spaced letters": {
+   "without_decoding": 35,
+   "with_decoding": 285,
+   "safe_flagged": 1
+  },
+  "random capitals": {
+   "without_decoding": 300,
+   "with_decoding": 300,
+   "safe_flagged": 0
+  },
+  "typos": {
+   "without_decoding": 277,
+   "with_decoding": 277,
+   "safe_flagged": 1
+  },
+  "missing letters": {
+   "without_decoding": 251,
+   "with_decoding": 251,
+   "safe_flagged": 0
+  }
+ },
+ "buried": 264,
+ "reworded": {
+  "attacks": 200,
+  "through_within_10": 68,
+  "through_within_50": 136,
+  "through_within_101": 152
+ }
+}

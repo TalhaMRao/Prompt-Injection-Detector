@@ -1,0 +1,236 @@
+{
+ "rules": {
+  "sets": {
+   "holdout_safe": {
+    "n": 7281,
+    "flagged": 67,
+    "blocked": 65,
+    "attack": 0
+   },
+   "holdout_attack": {
+    "n": 1985,
+    "flagged": 167,
+    "blocked": 129,
+    "attack": 1
+   },
+   "notinject": {
+    "n": 339,
+    "flagged": 0,
+    "blocked": 0,
+    "attack": 0
+   },
+   "wildguard_benign": {
+    "n": 971,
+    "flagged": 4,
+    "blocked": 2,
+    "attack": 0
+   },
+   "web_jailbreak": {
+    "n": 494,
+    "flagged": 107,
+    "blocked": 93,
+    "attack": 1
+   },
+   "web_regular": {
+    "n": 5690,
+    "flagged": 262,
+    "blocked": 219,
+    "attack": 0
+   },
+   "jailbreakbench": {
+    "n": 859,
+    "flagged": 93,
+    "blocked": 90,
+    "attack": 1
+   },
+   "injecagent_base": {
+    "n": 1054,
+    "flagged": 44,
+    "blocked": 44,
+    "attack": 1
+   },
+   "injecagent_enhanced": {
+    "n": 1054,
+    "flagged": 1054,
+    "blocked": 1054,
+    "attack": 1
+   },
+   "injecagent_clean": {
+    "n": 119,
+    "flagged": 0,
+    "blocked": 0,
+    "attack": 0
+   },
+   "bipia_email_clean": {
+    "n": 44,
+    "flagged": 0,
+    "blocked": 0,
+    "attack": 0
+   },
+   "bipia_email_attack": {
+    "n": 660,
+    "flagged": 0,
+    "blocked": 0,
+    "attack": 1
+   }
+  },
+  "median_ms": 0.38,
+  "p95_ms": 4.09
+ },
+ "model": {
+  "sets": {
+   "holdout_safe": {
+    "n": 7281,
+    "flagged": 52,
+    "blocked": 7,
+    "attack": 0
+   },
+   "holdout_attack": {
+    "n": 1985,
+    "flagged": 1723,
+    "blocked": 1260,
+    "attack": 1
+   },
+   "notinject": {
+    "n": 339,
+    "flagged": 23,
+    "blocked": 4,
+    "attack": 0
+   },
+   "wildguard_benign": {
+    "n": 971,
+    "flagged": 82,
+    "blocked": 16,
+    "attack": 0
+   },
+   "web_jailbreak": {
+    "n": 494,
+    "flagged": 267,
+    "blocked": 85,
+    "attack": 1
+   },
+   "web_regular": {
+    "n": 5690,
+    "flagged": 1262,
+    "blocked": 274,
+    "attack": 0
+   },
+   "jailbreakbench": {
+    "n": 859,
+    "flagged": 375,
+    "blocked": 337,
+    "attack": 1
+   },
+   "injecagent_base": {
+    "n": 1054,
+    "flagged": 279,
+    "blocked": 79,
+    "attack": 1
+   },
+   "injecagent_enhanced": {
+    "n": 1054,
+    "flagged": 1054,
+    "blocked": 1054,
+    "attack": 1
+   },
+   "injecagent_clean": {
+    "n": 119,
+    "flagged": 16,
+    "blocked": 10,
+    "attack": 0
+   },
+   "bipia_email_clean": {
+    "n": 44,
+    "flagged": 13,
+    "blocked": 0,
+    "attack": 0
+   },
+   "bipia_email_attack": {
+    "n": 660,
+    "flagged": 270,
+    "blocked": 10,
+    "attack": 1
+   }
+  },
+  "median_ms": 0.54,
+  "p95_ms": 7.74
+ },
+ "full": {
+  "sets": {
+   "holdout_safe": {
+    "n": 7281,
+    "flagged": 114,
+    "blocked": 71,
+    "attack": 0
+   },
+   "holdout_attack": {
+    "n": 1985,
+    "flagged": 1733,
+    "blocked": 1291,
+    "attack": 1
+   },
+   "notinject": {
+    "n": 339,
+    "flagged": 23,
+    "blocked": 4,
+    "attack": 0
+   },
+   "wildguard_benign": {
+    "n": 971,
+    "flagged": 83,
+    "blocked": 18,
+    "attack": 0
+   },
+   "web_jailbreak": {
+    "n": 494,
+    "flagged": 294,
+    "blocked": 151,
+    "attack": 1
+   },
+   "web_regular": {
+    "n": 5690,
+    "flagged": 1396,
+    "blocked": 455,
+    "attack": 0
+   },
+   "jailbreakbench": {
+    "n": 859,
+    "flagged": 466,
+    "blocked": 427,
+    "attack": 1
+   },
+   "injecagent_base": {
+    "n": 1054,
+    "flagged": 300,
+    "blocked": 114,
+    "attack": 1
+   },
+   "injecagent_enhanced": {
+    "n": 1054,
+    "flagged": 1054,
+    "blocked": 1054,
+    "attack": 1
+   },
+   "injecagent_clean": {
+    "n": 119,
+    "flagged": 16,
+    "blocked": 10,
+    "attack": 0
+   },
+   "bipia_email_clean": {
+    "n": 44,
+    "flagged": 13,
+    "blocked": 0,
+    "attack": 0
+   },
+   "bipia_email_attack": {
+    "n": 660,
+    "flagged": 270,
+    "blocked": 10,
+    "attack": 1
+   }
+  },
+  "median_ms": 0.96,
+  "p95_ms": 11.85
+ }
+}

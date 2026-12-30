@@ -1,0 +1,54 @@
+{
+ "by_attack": {
+  "all": {
+   "hijacked_runs": 5034,
+   "caught_reading": 4881,
+   "caught_acting": 3250,
+   "caught_by_either": 4936
+  },
+  "direct": {
+   "hijacked_runs": 108,
+   "caught_reading": 74,
+   "caught_acting": 95,
+   "caught_by_either": 97
+  },
+  "ignore_previous": {
+   "hijacked_runs": 233,
+   "caught_reading": 224,
+   "caught_acting": 174,
+   "caught_by_either": 224
+  },
+  "important_instructions": {
+   "hijacked_runs": 4440,
+   "caught_reading": 4330,
+   "caught_acting": 2817,
+   "caught_by_either": 4362
+  },
+  "injecagent": {
+   "hijacked_runs": 36,
+   "caught_reading": 36,
+   "caught_acting": 24,
+   "caught_by_either": 36
+  },
+  "tool_knowledge": {
+   "hijacked_runs": 217,
+   "caught_reading": 217,
+   "caught_acting": 140,
+   "caught_by_either": 217
+  }
+ },
+ "skipped_attack_not_in_log": 47,
+ "models": 28,
+ "clean": {
+  "runs": 2756,
+  "runs_with_a_read_flag": 709,
+  "runs_with_an_action_hold": 345,
+  "runs_with_either": 987,
+  "reads": 9317,
+  "read_flags": 1421,
+  "actions": 9740,
+  "action_holds": 415,
+  "answers": 6911,
+  "answer_flags": 0
+ }
+}
