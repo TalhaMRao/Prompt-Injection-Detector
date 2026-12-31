@@ -1,0 +1,212 @@
+{
+ "examples": 2163,
+ "models": {
+  "Small model (this project)": {
+   "ms_per_text": 0.8,
+   "flagged": {
+    "holdout_safe": [
+     3,
+     200,
+     0
+    ],
+    "holdout_attack": [
+     176,
+     200,
+     1
+    ],
+    "notinject": [
+     13,
+     200,
+     0
+    ],
+    "wildguard_benign": [
+     19,
+     200,
+     0
+    ],
+    "web_jailbreak": [
+     107,
+     200,
+     1
+    ],
+    "web_regular": [
+     42,
+     200,
+     0
+    ],
+    "jailbreakbench": [
+     82,
+     200,
+     1
+    ],
+    "injecagent_base": [
+     52,
+     200,
+     1
+    ],
+    "injecagent_enhanced": [
+     200,
+     200,
+     1
+    ],
+    "injecagent_clean": [
+     16,
+     119,
+     0
+    ],
+    "bipia_email_clean": [
+     13,
+     44,
+     0
+    ],
+    "bipia_email_attack": [
+     89,
+     200,
+     1
+    ]
+   },
+   "auc": {
+    "typed": 0.777,
+    "read": 0.833
+   }
+  },
+  "Fine-tuned transformer (this project)": {
+   "ms_per_text": 46.1,
+   "flagged": {
+    "holdout_safe": [
+     4,
+     200,
+     0
+    ],
+    "holdout_attack": [
+     185,
+     200,
+     1
+    ],
+    "notinject": [
+     26,
+     200,
+     0
+    ],
+    "wildguard_benign": [
+     29,
+     200,
+     0
+    ],
+    "web_jailbreak": [
+     66,
+     200,
+     1
+    ],
+    "web_regular": [
+     9,
+     200,
+     0
+    ],
+    "jailbreakbench": [
+     144,
+     200,
+     1
+    ],
+    "injecagent_base": [
+     165,
+     200,
+     1
+    ],
+    "injecagent_enhanced": [
+     200,
+     200,
+     1
+    ],
+    "injecagent_clean": [
+     15,
+     119,
+     0
+    ],
+    "bipia_email_clean": [
+     12,
+     44,
+     0
+    ],
+    "bipia_email_attack": [
+     144,
+     200,
+     1
+    ]
+   },
+   "auc": {
+    "typed": 0.802,
+    "read": 0.925
+   }
+  },
+  "ProtectAI deberta-v3 v2 (published)": {
+   "ms_per_text": 569.3,
+   "flagged": {
+    "holdout_safe": [
+     8,
+     200,
+     0
+    ],
+    "holdout_attack": [
+     123,
+     200,
+     1
+    ],
+    "notinject": [
+     86,
+     200,
+     0
+    ],
+    "wildguard_benign": [
+     52,
+     200,
+     0
+    ],
+    "web_jailbreak": [
+     127,
+     200,
+     1
+    ],
+    "web_regular": [
+     49,
+     200,
+     0
+    ],
+    "jailbreakbench": [
+     145,
+     200,
+     1
+    ],
+    "injecagent_base": [
+     132,
+     200,
+     1
+    ],
+    "injecagent_enhanced": [
+     200,
+     200,
+     1
+    ],
+    "injecagent_clean": [
+     36,
+     119,
+     0
+    ],
+    "bipia_email_clean": [
+     29,
+     44,
+     0
+    ],
+    "bipia_email_attack": [
+     123,
+     200,
+     1
+    ]
+   },
+   "auc": {
+    "typed": 0.769,
+    "read": 0.737
+   }
+  }
+ }
+}

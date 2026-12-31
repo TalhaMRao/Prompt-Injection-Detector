@@ -135,7 +135,13 @@ The last column of the first table keeps me honest: a detector that only notices
 The `train-transformer` workflow fine-tunes [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a language model with 22 million parameters, on the same data. It then compares it with the small model and with [ProtectAI's detector](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) on the same examples. The published model may have trained on some of these datasets.
 
 <!-- comparison -->
-_Not run yet. The `train-transformer` workflow fills this in._
+| Model alone, no rules | Score on typed text | Score on text the AI reads | Attacks flagged | Safe text wrongly flagged | Time per text |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small model (this project) | 0.777 | 0.833 | 53.0% | 13.5% | 0.8 ms |
+| Fine-tuned transformer (this project) | 0.802 | 0.925 | 71.9% | 11.9% | 46.1 ms |
+| ProtectAI deberta-v3 v2 (published) | 0.769 | 0.737 | 72.7% | 33.0% | 569.3 ms |
+
+The score runs from 0.5 (guessing) to 1.0 (perfect) and doesn't depend on where the alarm level is set. The transformer trained for 150 minutes on 50,000 texts, and stopped early at its time limit.
 <!-- /comparison -->
 
 ## What I learned
